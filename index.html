@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align:center;
+    color:white;
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+#clickBtn{
+    padding:12px 25px;
+    border:none;
+    background:white;
+    color:red;
+    font-size:18px;
+    border-radius:20px;
+}
+
+.hidden{ display:none; }
+
+.rose{
+    width:140px;
+    animation: spin 3s infinite linear;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="page1">
+<h1>🌹 Happy Rose Day Meri Pyari Sathi Supriya❤️</h1>
+<button id="clickBtn" onclick="showSurprise()">Click Here 💖</button>
+</div>
+
+<div class="container hidden" id="page2">
+
+<!-- LOCAL ROSE IMAGE (WORKS ON PHONE) -->
+<img class="rose" src="rose.png" alt="rose">
+
+<h2>For a Very Special Girl Thups 💞</h2>
+<p>“A single rose can be my garden… a single you, my world.”</p>
+
+<div id="lyrics"></div>
+
+<audio id="song">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+function showSurprise(){
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+
+document.getElementById("song").play(); // plays after click
+
+let lyrics = [
+"Kyun dikhe mujhe tu sirhaane mere...",
+"Soch ke teri baatein ...",
+"hum muskurane lage...",
+"Haaye haaye haaye Kyun dikhe mujhe tu...",
+"sirhaane mere...",
+"Soch ke teri baatein hum muskurane lage...",
+"Dil se nikal gaya hai ...",
+"lafzon pe aane lage...",
+"Kaisi teri khumari hai ...",
+"hum gungunaane lage ...",
+"Channa ve...",
+"Channa ve...",
+"Kuch toh hai tere mere darmiyan kyun lage...",
+"Channa ve...",
+"Channa ve...",
+"Kuch toh hai tere mere darmiyan kyun lage...",
+"Channa ve...",
+"Channa ve...",
+"Happy Rose Day, Meri Manu 🌹"
+];
+
+let i = 0;
+setInterval(()=>{
+document.getElementById("lyrics").innerText = lyrics[i];
+i = (i+1)%lyrics.length;
+},3000);
+}
+</script>
+
+</body>
+</html>
